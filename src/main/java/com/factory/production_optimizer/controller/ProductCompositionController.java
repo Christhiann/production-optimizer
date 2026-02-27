@@ -1,6 +1,7 @@
 package com.factory.production_optimizer.controller;
 import com.factory.production_optimizer.entity.ProductComposition;
 import com.factory.production_optimizer.repository.ProductCompositionRepository;
+import com.factory.production_optimizer.services.ProductCompositionService;
 
 import java.util.List;
 
@@ -17,11 +18,12 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProductCompositionController {
 
+    private final ProductCompositionService service;
     private final ProductCompositionRepository repository;
 
     @PostMapping
     public ProductComposition create(@RequestBody ProductComposition comp) {
-        return repository.save(comp);
+        return service.create(comp);
     }
 
     @GetMapping
